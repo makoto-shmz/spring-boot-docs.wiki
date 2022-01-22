@@ -17,4 +17,11 @@ Spring Bootで単純なWebアプリケーションを構築して、いくつか
 
 最初から始めるには、「[Spring Initializrで始める](#Spring-Initializrで始める)」に進んでください。
 
+基礎的な事をスキップするには、以下を行ってください。
+* 以下をダウンロードしてこのガイド向けのレポジトリをunzipするか、Gitコマンドを使ってcloneする    
+  `git clone https://github.com/spring-guides/gs-spring-boot.git`
+* `gs-spring-boot/initial`にcdする
+* 「[単純なWebアプリケーションを作成する](#単純なWebアプリケーションを作成する)」に飛ぶ
+
+
 ## Spring Initializrで始める
