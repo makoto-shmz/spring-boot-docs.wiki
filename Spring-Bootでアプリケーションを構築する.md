@@ -5,7 +5,7 @@
 Spring Bootで単純なWebアプリケーションを構築して、いくつかの使えるサービスをそれに追加します。
 
 ## 必要なもの
-* 約１５分
+* 約15分
 * お気に入りのエディタ、もしくはIDE
 * JDK 1.8、もしくはそれ以降
 * Gradle 4+、もしくは Maven 3.2+
@@ -18,10 +18,24 @@ Spring Bootで単純なWebアプリケーションを構築して、いくつか
 最初から始めるには、「[Spring Initializrで始める](#Spring-Initializrで始める)」に進んでください。
 
 基礎的な事をスキップするには、以下を行ってください。
+
 * 以下をダウンロードしてこのガイド向けのレポジトリをunzipするか、Gitコマンドを使ってcloneする    
   `git clone https://github.com/spring-guides/gs-spring-boot.git`
 * `gs-spring-boot/initial`にcdする
 * 「[単純なWebアプリケーションを作成する](#単純なWebアプリケーションを作成する)」に飛ぶ
+
+終わったら、コードに対する結果を`gs-spring-boot/complete`の中に確認する事ができます。
+
+## Spring Bootで何ができるかを知る
+
+Spring Bootはアプリケーションを素早く構築する方法を提供します。classpathと設定したbeanを見て、何が足りないか合理的な仮定をし、それらの項目を追加します。Spring Bootによって、ビジネスの機能によりフォーカスする事ができ、基盤にフォーカスをする必要がなくなります。
+
+以下の例はSpring Bootがあなたの為にできることを示します。
+
+* Spring MVCがclasspathにあるか？ あなたが殆ど毎回必要とするいくつかのbeanがあり、Spring Bootは自動的にそれらを追加します。Spring MVCアプリケーションはサーブレットコンテナも必要とするので、Spring Bootは自動的に組み込みのTomcatを設定します。
+* Jettyがクラスパスにあるか？ もしそうなら、あなたはおそらくTomcatは必要ではなく、かわりにJettyが必要です。Spring Bootはあなたの為にそれに対応します。
+* Thymeleafがclasspathにあるか？　もしそうなら、あなたのアプリケーションコンテキストにいつも追加しなければならないbeanがいくつかあります。Spring Bootはそれらをあなたのために追加します。
+
 
 
 ## Spring Initializrで始める
