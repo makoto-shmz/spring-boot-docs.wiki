@@ -15,6 +15,6 @@ Spring Bootで単純なWebアプリケーションを構築して、いくつか
 ## このガイドを完了する方法
 ほとんどの[Spring Getting Startedガイド](https://spring.io/guides)のように、最初から初めて全てのステップを完了させることもできますし、あたなが既に知っている基礎的なセットアップステップを飛ばすこともできます。どちらにせよ、最終的にはコードは動きます。
 
-最初から始めるには、「[Spring](#Spring-Initializrで始める)」に進んでください。
+最初から始めるには、「[Spring Initializrで始める](#Spring-Initializrで始める)」に進んでください。
 
 ## Spring Initializrで始める
