@@ -1,0 +1,4 @@
+# Spring Bootでアプリケーションを構築する
+このガイドはSpring Bootがあなたのアプリケーション開発を加速する方法の例を提供します。もっと多くSpring Getting Startedガイドを読むと、より多くののSpring Bootのユースケースを見るでしょう。このガイドはSpring Bootの簡単な経験を提供するようになっています。もしあなた自身のSpring Bootプロジェクトを作りたい場合は、[Spring Initializr](https://start.spring.io/)を訪れ、プロジェクトの詳細を記入し、オプションを選んでZIPファイルとしてまとまったファイルをダウンロードしてください。
+
+
