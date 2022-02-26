@@ -39,9 +39,53 @@ Spring Bootはアプリケーションを素早く構築する方法を提供し
 
 これらはSpring Bootが提供する自動設定の一部に過ぎません。同時に、Spring Bootはあなたの方法に立ち入りません。例えば、もしThymeleafがあなたのパスにある場合、Spring Bootは自動的に`SpringTemplateEngine`をあなたのアプリケーションコンテキストに追加します。しかしあなたがあなた自身の`SpringTemplateEngine`を設定とともに追加した場合、Spring bootはそれを追加しません。これで少ない労力であなたの部分を管理できます。
 
-### 注意
+
+***
+
 Spring bootはコードを生成したりあなたのファイルを編集したりしません。代わりに、あなたのアプリケーションがスタートした時、Spring Bootは動的にbeanを繋いで、それらをあなたのアプリケーションに設定し適用します。
 
-
+***
 
 ## Spring Initializrで始める
+この[事前に初期化されたプロジェクト](https://start.spring.io/#!type=maven-project&language=java&platformVersion=2.5.5&packaging=jar&jvmVersion=11&groupId=com.example&artifactId=spring-boot&name=spring-boot&description=Demo%20project%20for%20Spring%20Boot&packageName=com.example.spring-boot&dependencies=web)を使って、GenerateをクリックしてZIPファイルをダウンロードすることができます。このプロジェクトはこのチュートリアルの例に合うように設定されています。
+
+手動でプロジェクトを初期化するために：
+1. [https://start.spring.io/](https://start.spring.io)に飛びます。このサービスはあなたがアプリケーションに必要とする依存関係を全て引っ張ってきて、殆どのセットアップを行います。
+2. GradleかMavenのどちらか、そして使いたい言語を選びます。このガイドではあなたがJavaを選んだと仮定します。
+3. **Dependencies**をクリックし、**Spring Web**を選びます。
+4. **Generate**をクリックします。
+5. 生成されたZIPファイルをダウンロードします。これはあなたが選んだ内容で設定されたWebアプリケーションのアーカイブです。
+
+***
+
+もしあなたのIDEがSpring Initializr機能を持っている場合、あなたのIDEからこのプロセスを完了することができます。
+
+***
+
+***
+
+このプロジェクトをGithubからフォークして、それをあなたのIDEや他のエディタで開くこともできます。
+
+***
+
+## シンプルなWebアプリケーションを作成する
+以下のリスト(`src/main/java/com/example/springboot/HelloController.java`)が示すように、シンプルなWebアプリケーションのためのWebコントローラーを作成することができます。
+```
+package com.example.springboot;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController {
+
+	@GetMapping("/")
+	public String index() {
+		return "Greetings from Spring Boot!";
+	}
+
+}
+```
+このクラスは`@RestController`として目印がつけられていて、それはWebリクエストを処理するために、Spring　MVCによる利用の準備ができていることを意味します。`@GetMapping`は`/`を`index()`メソッドにマップしています。ブラウザもしくはコマンドラインでのcurlの利用によって呼び出されると、このメソッドは純粋なテキストを返します。これは`@RestController`が`@Controller`と`@ResponseBody`という２つのアノテーションを結合しているからであり、これが結果としてWebリクエストがビューではなくデータを返す事になります。
+
+## アプリケーソンクラスを作成する
