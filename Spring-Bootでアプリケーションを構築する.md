@@ -89,3 +89,45 @@ public class HelloController {
 このクラスは`@RestController`として目印がつけられていて、それはWebリクエストを処理するために、Spring　MVCによる利用の準備ができていることを意味します。`@GetMapping`は`/`を`index()`メソッドにマップしています。ブラウザもしくはコマンドラインでのcurlの利用によって呼び出されると、このメソッドは純粋なテキストを返します。これは`@RestController`が`@Controller`と`@ResponseBody`という２つのアノテーションを結合しているからであり、これが結果としてWebリクエストがビューではなくデータを返す事になります。
 
 ## アプリケーションクラスを作成する
+Spring Initializrはシンプルなアプリケーションクラスを作成します。しかしながら、この場合、シンプル過ぎます。アプリケーションケーションクラスを下記リストに合うように変更する必要があります。（`src/main/java/com/example/springboot/Application.java`)
+```
+package com.example.springboot;
+
+import java.util.Arrays;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.Bean;
+
+@SpringBootApplication
+public class Application {
+
+	public static void main(String[] args) {
+		SpringApplication.run(Application.class, args);
+	}
+
+	@Bean
+	public CommandLineRunner commandLineRunner(ApplicationContext ctx) {
+		return args -> {
+
+			System.out.println("Let's inspect the beans provided by Spring Boot:");
+
+			String[] beanNames = ctx.getBeanDefinitionNames();
+			Arrays.sort(beanNames);
+			for (String beanName : beanNames) {
+				System.out.println(beanName);
+			}
+
+		};
+	}
+
+}
+```
+`@SpringBootApplication`は以下の全てを追加する便利なアノテーションです。
+* `@Configuration`: アプリケーションキンテキストにこのクラスをbean定義のソースだとタグづけします。
+* `@EnableAutoConfiguration`: classpath設定、他のbean、そして様々なプロパティ設定を基にしてbeanを追加する事を開始するようSpring Bootに伝えます。例えば、もし`spring-webmvc`がclasspathにあれば、このアノテーションはアプリケーションをWebアプリケーションであるとフラグをつけ、`DispatcherServlet`を設定するような重要な振る舞いを活性化します。
+* `@ComponentScan`: `com/example`にある他のコンポーネント、設定、サービスを探すようSpringに伝え、コントローラーを見つけさせます。
+
+`main()`メソッドは、アプリケーションを起動するためにSpring Bootの`SpringApplication.run()`を使います。XMLが１行も存在しないことに気づきましたか？ `web.xml`ファイルもありません。このWebアプリケーションは100%純粋なJavaで、どんな配管やインフラも扱わなくてもよかったです。
